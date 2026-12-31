@@ -1,12 +1,12 @@
 {
   "base": "USD",
   "currency": "IRR",
-  "rateRial": 2954000,
+  "rateRial": 2979000,
   "item": "usd_sell",
   "sourceUnit": "toman",
-  "sourceValue": "295400",
-  "sourceTimestamp": 1798651622,
-  "sourceDateJalali": "1405-10-09 20:57:02",
-  "fetchedAt": "2026-12-30T22:19:42.548Z",
+  "sourceValue": "297900",
+  "sourceTimestamp": 1798738156,
+  "sourceDateJalali": "1405-10-10 20:59:16",
+  "fetchedAt": "2026-12-31T22:02:59.770Z",
   "source": "navasan.tech"
 }
