@@ -124,10 +124,10 @@
     var nf = new Intl.NumberFormat(fa ? "fa-IR" : "en-US");
     var T = function (key, vars) { return fa ? JP.t(key, vars) : EN[key].replace(/\{(\w+)\}/g, function (m, k) { return vars[k]; }); };
     var nf2 = new Intl.NumberFormat(fa ? "fa-IR" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    var usd = function (n) { return T("form.mail.usd", { n: Number.isInteger(n) ? nf.format(n) : nf2.format(n) }); };   // 24.99 / 22.50 / 60
+    var usd = function (n) { if(fa) return JP.pricing.plain(n, data, 0); return T("form.mail.usd", { n: Number.isInteger(n) ? nf.format(n) : nf2.format(n) }); };   // 24.99 / 22.50 / 60
 
     var rialNote = "";
-    if (rate) {
+    if (rate && !fa) {
       rialNote = T("form.mail.rialNote", { rial: nf.format(Math.round(payUsd * rate.rateRial)), rate: nf.format(rate.rateRial) });
     }
     var now = new Date();
@@ -259,13 +259,13 @@
       features_count: nf.format(JP.custom.count()),
       features_html: customFeaturesHtml(),                // raw HTML: used as {{{features_html}}}
       estimate_range: JP.custom.rangeText(),              // Toman range (Persian, with a rate) or USD range
-      estimate_usd: JP.custom.usdText(),                  // always the dollar range
+      estimate_usd: fa ? "" : JP.custom.usdText(),                  // always the dollar range
       estimate_rate_note: rateNote,
     };
   }
 
   function customMailto(p) {
-    var lines = [p.reference, "", p.name + " <" + p.email + ">", p.phone, p.business, p.domain_status, "", p.project_message, "", p.estimate_range + (JP.lang === "fa" ? " (" + p.estimate_usd + ")" : "")];
+    var lines = [p.reference, "", p.name + " <" + p.email + ">", p.phone, p.business, p.domain_status, "", p.project_message, "", p.estimate_range + (p.estimate_usd && JP.lang === "fa" ? " (" + p.estimate_usd + ")" : "")];
     JP.custom.choices().forEach(function (c) { lines.push(JP.pick(c.option.label) + ": " + JP.pick(c.choice.label)); });
     JP.custom.features().forEach(function (e) { lines.push("- " + JP.pick(e.feature.name)); });
     window.location.href = "mailto:" + (cfg.contactEmail || "") + "?subject=" +

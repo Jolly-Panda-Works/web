@@ -4,15 +4,13 @@ name: Update USD rate & price-list PDFs
 # This workflow refreshes data/rate.json and the price-list PDFs in downloads/ and commits them —
 # that commit is what triggers the Vercel deployment with the new prices.
 #
-# The rate is fetched ONCE a day (08:00 Tehran). If that call fails, the second run 12 hours
-# later (20:00 Tehran, same day) tries again; if the first one succeeded, the second run skips the API.
-# "Run workflow" (manual) always calls the API.
+# One provider call at Tehran noon. Retry only when the first run failed.
 # It also runs when you change data/plans.json (prices, discounts, texts), the brochure template
 # or the brochure script, so the PDFs never lag behind the website.
 on:
   schedule:
-    - cron: "30 4 * * *"    # 04:30 UTC = 08:00 Tehran  (daily fetch)
-    - cron: "30 16 * * *"   # 16:30 UTC = 20:00 Tehran  (retry, only if still not updated today)
+    - cron: "30 8 * * *"   # 12:00 Asia/Tehran
+    - cron: "30 9 * * *"   # retry only if noon failed
   push:
     branches: [main]
     paths:
@@ -41,11 +39,12 @@ jobs:
       # Needs the NAVASAN_API_KEY repository secret. If the API fails the
       # previous rate is kept (never an empty one).
       - name: Fetch USD → IRR rate (Navasan)
+        if: github.event_name != 'push'
         env:
           NAVASAN_API_KEY: ${{ secrets.NAVASAN_API_KEY }}
           NAVASAN_ITEM: ${{ vars.NAVASAN_ITEM }}   # optional, default usd_sell
           NAVASAN_UNIT: ${{ vars.NAVASAN_UNIT }}   # optional, default toman (Navasan quotes Toman; x10 = Rial)
-          SKIP_IF_UPDATED_TODAY: ${{ github.event_name != 'workflow_dispatch' }}
+          SKIP_IF_UPDATED_TODAY: "true"
         run: node scripts/fetch-rate.mjs
 
       - name: Check data
@@ -90,3 +89,7 @@ jobs:
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
+
+      - name: Verify the new snapshot reaches Web and Booking
+        if: github.event_name != 'push'
+        run: node scripts/verify-rates.mjs

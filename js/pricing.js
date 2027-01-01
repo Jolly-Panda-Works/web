@@ -6,7 +6,7 @@
      JP.pricing.pct(type, plan)   -> discount % of one website type x plan (see "discount" below)
      JP.pricing.format(usd, data, pct) -> { main, was, pct }   main = price after the discount,
                                      was = regular price (only when a discount applies).
-                                     Rial in Persian when a rate exists, otherwise USD.
+                                     Toman in Persian when a rate exists, otherwise USD.
      JP.pricing.node(usd, data)   -> DOM node: struck-through regular price + discounted price (+ label)
      JP.pricing.fillNotes()       -> fills every [data-rate-note] with the "last updated" line
      JP.pricing.fillBanners()     -> fills every [data-discount-banner] ("10% discount on all plans")
@@ -57,7 +57,7 @@
   };
   function usdNum(n) { return Number.isInteger(n) ? num(n) : nf2[JP.lang].format(n); }
   function usdText(usd) {
-    return JP.lang === "fa" ? usdNum(usd) + " " + JP.t("pricing.dollarWord") : "$" + usdNum(usd);
+    return JP.lang === "fa" ? "استعلام قیمت" : "$" + usdNum(usd);
   }
 
   function useRial(data) { return JP.lang === "fa" && data && data.rate; }
@@ -82,7 +82,7 @@
   function discounted(usd, p) { return Math.round(usd * (100 - clean(p))) / 100; }   // rounded to cents
 
   function show(usd, data) {
-    if (useRial(data)) return num(Math.round(usd * data.rate.rateRial)) + " " + JP.t("pricing.rialWord");
+    if (useRial(data)) return num(Math.round(usd * data.rate.rateRial / 10)) + " " + JP.t("pricing.rialWord");
     return usdText(usd);
   }
 

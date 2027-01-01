@@ -129,7 +129,7 @@
   /** currency "toman" | "usd"; the style follows the page language. */
   function rangeText(currency) {
     var e = estimate();
-    if (currency === "toman" && e.tomanLow == null) currency = "usd";
+    if (currency === "toman" && e.tomanLow == null) return "استعلام قیمت";
     var lo = currency === "toman" ? e.tomanLow : e.usdLow, hi = currency === "toman" ? e.tomanHigh : e.usdHigh;
     if (JP.lang === "fa") return nf.fa.format(lo) + " تا " + nf.fa.format(hi) + " " + JP.t(currency === "toman" ? "custom.unit.toman" : "custom.unit.usd");
     return "$" + nf.en.format(lo) + " – $" + nf.en.format(hi);

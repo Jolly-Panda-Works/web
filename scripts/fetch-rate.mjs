@@ -17,7 +17,7 @@
      SKIP_IF_UPDATED_TODAY (optional) "true" = do nothing when data/rate.json was
                                    already refreshed today (Asia/Tehran date). The
                                    scheduled workflow runs twice a day with this flag, so
-                                   the 2nd run (12 h later) only calls the API again if
+                                   the 2nd run (1 h later) only calls the API again if
                                    the 1st one failed.
 
    Exit codes: 0 = rate.json written, or the old file was deliberately kept

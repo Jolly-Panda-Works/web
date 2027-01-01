@@ -90,8 +90,8 @@ MAX_PCT, MIN_PCT = max(ALL_PCTS), min(ALL_PCTS)
 def money(usd, lang):
     """Price text: Persian -> Rial when a rate exists (else dollars), English -> dollars."""
     if lang == "fa":
-        if RATE: return f"{num(half_up(usd * RATE), 'fa')} ریال"
-        return f"{num(usd, 'fa')} دلار"
+        if RATE: return f"{num(half_up(usd * RATE / 10), 'fa')} تومان"
+        return "استعلام قیمت"
     return f"${num(usd, 'en')}"
 
 # ------------------------------------------------------------------ static texts (Persian = the template's own wording)
@@ -102,8 +102,8 @@ T = {
     "cover_types": "بلاگ · پورتفولیو · شرکتی · آموزشگاهی · خبری · فروشگاهی",
     "cover_plans": "سه پلن اکونومی، ویژه و اختصاصی برای هر نوع وبسایت",
     "cmp_title": "مقایسه قیمت پلن‌ها",
-    "cmp_sub_rial": "قیمت شروع هر پلن بر حسب ریال (با نرخ روز دلار)؛ جزئیات هر نوع وبسایت در اسلایدهای بعد",
-    "cmp_sub_usd": "قیمت شروع هر پلن بر حسب دلار آمریکا؛ جزئیات هر نوع وبسایت در اسلایدهای بعد",
+    "cmp_sub_rial": "قیمت شروع هر پلن بر حسب تومان (با نرخ روز دلار)؛ جزئیات هر نوع وبسایت در اسلایدهای بعد",
+    "cmp_sub_usd": "قیمت شروع هر پلن با استعلام؛ جزئیات هر نوع وبسایت در اسلایدهای بعد",
     "type_hdr": "نوع وبسایت", "feat_hdr": "ویژگی", "price_row": "قیمت شروع",
     "badge_special": "پیشنهاد ویژه",
     "off": "{p}٪ تخفیف", "off_all": "{p}٪ تخفیف روی همه پلن‌ها", "off_up": "تا {p}٪ تخفیف",

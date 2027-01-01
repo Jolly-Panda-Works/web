@@ -73,7 +73,7 @@ export function createShop({ plans, rate, dicts, projects }) {
   const num = (n, lang) => nf0[lang].format(n);
   const usdNum = (n, lang) => (Number.isInteger(n) ? num(n, lang) : nf2[lang].format(n));
   const show = (usd, lang) => {
-    if (lang === "fa") return RATE ? `${num(Math.round(usd * RATE), "fa")} ${t("fa", "pricing.rialWord")}` : `${usdNum(usd, "fa")} ${t("fa", "pricing.dollarWord")}`;
+    if (lang === "fa") return RATE ? `${num(Math.round(usd * RATE / 10), "fa")} ${t("fa", "pricing.rialWord")}` : "استعلام قیمت";
     return `$${usdNum(usd, "en")}`;
   };
 
