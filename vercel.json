@@ -4,6 +4,13 @@
   "outputDirectory": "_site",
   "headers": [
     {
+      "source": "/api/v1/rates/usd-irr.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300, s-maxage=600" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },

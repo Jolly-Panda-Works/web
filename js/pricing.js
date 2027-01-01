@@ -33,7 +33,9 @@
     if (cache) return cache;
     cache = Promise.all([
       fetchJson(JP.root + "data/plans.json"),
-      fetchJson(JP.root + "data/rate.json").catch(function () { return null; }),
+      fetchJson(JP.root + "api/v1/rates/usd-irr.json")
+        .catch(function () { return fetchJson(JP.root + "data/rate.json"); })
+        .catch(function () { return null; }),
     ]).then(function (r) {
       var rate = r[1];
       var ok = rate && typeof rate.rateRial === "number" && isFinite(rate.rateRial) && rate.rateRial > 0;

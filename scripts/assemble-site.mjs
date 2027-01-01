@@ -25,4 +25,9 @@ for (const f of fs.readdirSync(ROOT)) {
 }
 // custom 404 (GitHub Pages serves /404.html for any unknown URL)
 if (fs.existsSync(path.join(ROOT, "404.html"))) fs.copyFileSync(path.join(ROOT, "404.html"), path.join(OUT, "404.html"));
+// Publish one versioned snapshot for all Jolly Panda products. Only the scheduled
+// producer has access to the provider key. No request-time provider traffic.
+const rates = path.join(OUT, "api", "v1", "rates");
+fs.mkdirSync(rates, { recursive: true });
+fs.copyFileSync(path.join(OUT, "data", "rate.json"), path.join(rates, "usd-irr.json"));
 console.log("Assembled", OUT);
